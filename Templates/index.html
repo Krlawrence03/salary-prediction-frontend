@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h1 class="card-title mb-4">Salary Prediction</h1>
+
+          <form action="/predict" method="POST">
+            <div class="mb-3">
+              <label for="age" class="form-label">Age</label>
+              <input type="number" class="form-control" id="age" name="age" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="gender" class="form-label">Gender</label>
+              <select class="form-select" id="gender" name="gender" required>
+                <option value="">-- Choose gender --</option>
+                <!-- use the numeric codes your model expects -->
+                <option value="0">Male</option>
+                <option value="1">Female</option>
+                <option value="2">Other</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="country" class="form-label">Country</label>
+              <select class="form-select" id="country" name="country" required>
+                <option value="">-- Choose country --</option>
+                <!-- Update these codes/labels to match your notes.txt -->
+                <option value="0">United States</option>
+                <option value="1">Canada</option>
+                <option value="2">Other</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="highest_deg" class="form-label">Highest Degree</label>
+              <select class="form-select" id="highest_deg" name="highest_deg" required>
+                <option value="">-- Choose degree --</option>
+                <option value="0">High School</option>
+                <option value="1">Bachelors</option>
+                <option value="2">Masters</option>
+                <option value="3">PhD</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="code_experience" class="form-label">Coding Experience Level</label>
+              <select class="form-select" id="code_experience" name="code_experience" required>
+                <option value="">-- Choose level --</option>
+                <option value="0">Beginner</option>
+                <option value="1">Intermediate</option>
+                <option value="2">Advanced</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="current_title" class="form-label">Current Job Title Category</label>
+              <select class="form-select" id="current_title" name="current_title" required>
+                <option value="">-- Choose title --</option>
+                <option value="0">Student</option>
+                <option value="1">Developer</option>
+                <option value="2">Manager</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="company_size" class="form-label">Company Size</label>
+              <select class="form-select" id="company_size" name="company_size" required>
+                <option value="">-- Choose size --</option>
+                <option value="0">Small (&lt;50)</option>
+                <option value="1">Medium (50–250)</option>
+                <option value="2">Large (&gt;250)</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Predict Salary</button>
+          </form>
+
+          {% if prediction is not none %}
+            <div class="alert alert-success mt-3">
+              Predicted Salary: <strong>{{ prediction }}</strong>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
